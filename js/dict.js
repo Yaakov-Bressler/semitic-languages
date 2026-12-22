@@ -63,8 +63,8 @@ export class Dictionary {
   constructor(data) {
     this.d = data; this.lang = new Map(data.languages.map((l, i) => [l, i]));
     this.byLang = data.languages.map(() => []); this.byConcept = new Map(); this.byTerm = new Map(); this.idx = [];
-    // best source first: curated lists, then simplified ASJP spellings, then machine-made pairs
-    const rank = data.sources.map(s => ({ list: 0, asjp: 1, auto: 2 }[s[4]]));
+    // best source first: curated lists, then Wiktionary, then simplified ASJP spellings, then machine-made pairs
+    const rank = data.sources.map(s => ({ list: 0, wiki: 1, asjp: 2, auto: 3 }[s[4]]));
     for (const e of [...data.entries].sort((a, b) => rank[a[4]] - rank[b[4]])) {
       this.byLang[e[0]].push(e); let m = this.byConcept.get(e[1]); if (!m) this.byConcept.set(e[1], m = new Map());
       if (!m.has(e[0])) m.set(e[0], []); m.get(e[0]).push(e);
@@ -115,15 +115,25 @@ export class Dictionary {
   }
   /** Dictionary results for one word or listed phrase, best first. */
   lookup(text, from, to) {
-    const hits = from === 'en' ? this.english(text) : this.word(text, from), out = [], seen = new Set();
+    const hits = from === 'en' ? this.english(text) : this.word(text, from), groups = new Map(), seen = new Set();
     for (const h of hits) {
-      const t = to === 'en' ? { via: null, entries: [] } : this.targets(h.concept, to);
-      const entries = t.entries.filter(e => { const k = (e.script || '') + '|' + fold(e.form); if (seen.has(k)) return false; seen.add(k); return true; });
-      if (to === 'en' || entries.length) out.push({ ...h, label: this.label(h.concept), via: t.via, entries });
+      const t = to === 'en' ? { via: null, entries: [] } : this.targets(h.concept, to), label = this.label(h.concept);
+      if (to !== 'en' && !t.entries.length) continue;
+      const g = groups.get(label); // sources that gloss a word alike are shown as one meaning
+      if (!g) groups.set(label, { ...h, label, via: t.via, entries: [...t.entries] }); else { g.entries.push(...t.entries); if (!t.via) g.via = null; }
     }
-    const score = r => ({ exact: 0, prefix: 1, stem: 1, loose: 4 }[r.how]) + (r.via ? 2 : 0) + (r.entries[0]?.kind === 'auto' ? 1 : 0);
-    return { found: hits.length > 0, meanings: hits.map(h => ({ ...h, label: this.label(h.concept) })), results: out.sort((a, b) => score(a) - score(b)) };
+    const out = [...groups.values()], score = r => ({ exact: 0, prefix: 1, stem: 1, loose: 4 }[r.how]) + (r.via ? 2 : 0) + (r.entries[0]?.kind === 'auto' ? 1 : 0);
+    out.sort((a, b) => score(a) - score(b));
+    for (const g of out) g.entries = agree(g.entries).filter(e => { const k = (e.script || '') + '|' + fold(e.form); if (seen.has(k)) return false; seen.add(k); return true; });
+    const labels = new Set(), meanings = hits.map(h => ({ ...h, label: this.label(h.concept) })).filter(m => !labels.has(m.label) && labels.add(m.label));
+    return { found: hits.length > 0, hits, meanings, results: out.filter(g => to === 'en' || g.entries.length) };
   }
+}
+/** Put words that several sources agree on first, and drop bare transcriptions of a word already shown in its script. */
+function agree(es) {
+  const by = new Map(); for (const e of es) { const k = skeleton(e.form || e.script); e.k = k; if (!by.has(k)) by.set(k, []); by.get(k).push(e); }
+  const votes = e => new Set(by.get(e.k).map(x => x.key)).size;
+  return es.filter(e => e.script || e.k.length < 2 || !by.get(e.k).some(x => x.script)).map((e, i) => [votes(e), i, e]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[2]);
 }
 
 /** Languages ordered by how much of the family tree they share with `lang`; at least one branch must be shared. */

@@ -67,7 +67,7 @@ node tools/build_cited.mjs
 
 ## The translator
 
-`js/dict.js` matches words across scripts and spellings and looks them up in `data/dictionary.json`; `js/online.js` calls two free public services that need no key, only when the reader presses Translate: MyMemory (whole sentences in the languages listed in `MT`) and Wiktionary (single words). Rebuild the dictionary with `python3 -I tools/build_dict.py <folder of clones>`; the script lists the repositories it needs.
+`js/dict.js` matches words across scripts and spellings and looks them up in `data/dictionary.json`; `js/online.js` calls two free public services that need no key, only when the reader presses Translate: MyMemory (whole sentences in the languages listed in `MT`) and Wiktionary (single words). Rebuild the dictionary with `python3 -I tools/build_dict.py <folder of clones> <folder of Wiktionary extracts>`; the script lists what it needs, and `tools/filter_wiktionary.py` prepares the extracts.
 
 ## Testing
 

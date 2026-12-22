@@ -16,6 +16,8 @@ export async function machine(text, from, to, signal) {
   const j = await r.json().catch(() => null);
   if (r.status === 429 || j?.quotaFinished || /MYMEMORY WARNING/i.test(j?.responseData?.translatedText || '')) throw new Error('The free daily allowance for your connection is used up. It resets within a day; the dictionary results below still work.');
   if (!r.ok || !j || String(j.responseStatus) !== '200' || !j.responseData?.translatedText) throw new Error('The translation service did not return a translation. The dictionary results below still work.');
+  // below this the service is returning some other sentence from its memory, not a translation of this one
+  if (Number(j.responseData.match) < 0.8) throw new Error('The service has no translation for this text. The dictionary results below still work.');
   const best = (j.matches || []).find(m => m.translation === j.responseData.translatedText);
   return { text: j.responseData.translatedText.replace(/&(amp|lt|gt|quot|#39|#10);/g, m => ENTITIES[m]), human: Boolean(best && best['created-by'] !== 'MT!' && Number(best.match) >= 0.99) };
 }

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Build data/dictionary.json for the translator from open word lists.
 
-Usage:  python3 -I tools/build_dict.py <folder of clones>
+Usage:  python3 -I tools/build_dict.py <folder of clones> <folder of Wiktionary .lem files>
 
 The folder must hold shallow clones named <owner>/<repo>:
   lexibank/asjp  lexibank/northeuralex  lexibank/ratcliffearabic  lexibank/kitchensemitic
   intercontinental-dictionary-series/ids  intercontinental-dictionary-series/spagnolmaltese
   openscriptures/hebrewlexicon  fgaim/tigrinya-bilexicon
+
+The second folder holds one <Language>.lem per entry in WIKT below, made with tools/filter_wiktionary.py.
 
 Output: { sources, varieties, concepts: [[label, terms, pos]], entries: [[language, concept, form, script, source, variety]] }
 """
@@ -15,11 +17,11 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 csv.field_size_limit(10 ** 9)
-SRC = Path(sys.argv[1]).resolve()
+SRC, LEM = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
 ROOT = Path(__file__).resolve().parent.parent
 LANGS = {l['id'] for l in json.load(open(ROOT / 'data/languages.json', encoding='utf-8'))}
 
-# key, name, licence, link, kind: "list" = compiled by specialists, "asjp" = simplified spelling, "auto" = machine-made
+# key, name, licence, link, kind: "list" = compiled by specialists, "wiki" = written by volunteers, "asjp" = simplified spelling, "auto" = machine-made
 SOURCES = [
     ['nel', 'NorthEuraLex 0.9 (Dellert et al. 2020)', 'CC BY 4.0', 'https://github.com/lexibank/northeuralex', 'list'],
     ['ids', 'Intercontinental Dictionary Series (Key & Comrie), Aramaic list by S. A. Kaufman from Comprehensive Aramaic Lexicon files', 'CC BY 4.0', 'https://github.com/intercontinental-dictionary-series/ids', 'list'],
@@ -29,6 +31,7 @@ SOURCES = [
     ['cog', 'This site’s cognate database', '', '#cognates', 'list'],
     ['rat', 'Ratcliffe 2021, Glottometrics of Arabic', 'CC BY 4.0', 'https://github.com/lexibank/ratcliffearabic', 'list'],
     ['asjp', 'ASJP Database 21 (Wichmann et al. 2025)', 'CC BY 4.0', 'https://github.com/lexibank/asjp', 'asjp'],
+    ['wik', 'Wiktionary, extracted by Wiktextract (Ylonen 2022), December 2026', 'CC BY-SA 4.0', 'https://kaikki.org/dictionary/', 'wiki'],
     ['tig', 'GeezLab Tigrinya BiLexicon', 'MIT', 'https://github.com/fgaim/Tigrinya-BiLexicon', 'auto'],
 ]
 SI = {s[0]: i for i, s in enumerate(SOURCES)}
@@ -47,7 +50,7 @@ def terms(name):
     base = re.sub(r'\([^)]*\)|\[[^\]]*\]|[*?!]', ' ', name.lower())
     out = []
     for t in re.split(r'[,;/]| or ', base):
-        t = re.sub(r'^(to|the|a|an|be) ', '', re.sub(r'\s+', ' ', t).strip(' .'))
+        t = re.sub(r'^((to|the|a|an|be|any) )+', '', re.sub(r'\s+', ' ', t).strip(' .'))
         if t and t not in out:
             out.append(t)
     # "be, grow dark" is not an entry for "be"
@@ -196,6 +199,26 @@ with open(SRC / 'fgaim/tigrinya-bilexicon/Tigrinya-English.dic', encoding='utf-8
         ti, _, en = line.rstrip('\n').partition('\t')
         if en and en[0].islower():
             add('tigr1271', free(en), '', ti, 'tig')
+
+# --- Wiktionary. Small languages may add meanings; for the four large ones only meanings already in the table are kept,
+# since they exist to connect the languages with each other and the file has to stay small enough to load.
+WIKT = [('Amharic', 'amha1245', ''), ('Tigrinya', 'tigr1271', ''), ('Geez', 'geez1241', ''), ('Akkadian', 'akka1240', ''), ('Ugaritic', 'ugar1238', ''), ('Sabaean', 'saba1279', ''),
+        ('ClassicalSyriac', 'clas1252', ''), ('Aramaic', 'jewi1240', 'Aramaic in Hebrew script, all periods'), ('EgyptianArabic', 'egyp1253', ''), ('MoroccanArabic', 'moro1292', ''),
+        ('HijaziArabic', 'hija1235', ''), ('GulfArabic', 'gulf1241', ''), ('TunisianArabic', 'tuni1259', ''), ('CypriotArabic', 'cypr1248', ''), ('NorthLevantineArabic', 'nort3139', 'North Levantine'), ('SouthLevantineArabic', 'nort3139', 'South Levantine'),
+        ('AssyrianNeoAramaic', 'assy1241', '*'), ('Hebrew', 'hebr1245', '*'), ('Maltese', 'malt1254', '*'), ('Arabic', 'stan1318', '*')]
+SKIP = {'sod', 'bastard', 'asshole', 'bitch', 'etc', 'that', 'which', 'who', 'one'}
+for name, lang, variety in WIKT:
+    closed = variety == '*'
+    for line in open(LEM / f'{name}.lem', encoding='utf-8'):
+        w, canon, rom, pos, glosses = json.loads(line)
+        p = {'verb': 'v', 'noun': 'n', 'adj': 'a'}.get(pos)
+        canon = re.sub(r'\s+(I|II|III|IV|V|VI|VII|VIII|IX|X)[a-z]*$', '', canon.split(' or ')[0]) if canon else ''
+        same = canon and re.sub(r'[\u0300-\u036f\u0591-\u05c7\u064b-\u0652\u0670\u0730-\u074a]', '', canon) == w
+        for g in glosses[:3]:
+            for t in terms(g.split(':')[0])[:2]:
+                if len(t.split()) > 3 or not re.fullmatch(r"[a-z][a-z' -]*", t) or t in SKIP or len(t) > 30 or (closed and t not in by_term):
+                    continue
+                add(lang, free(t, p), rom, canon if same else w, 'wik', '' if closed else variety)
 
 # where two senses share an English word, label each with its Concepticon gloss
 for i, g in gloss.items():
