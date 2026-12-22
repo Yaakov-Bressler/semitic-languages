@@ -9,6 +9,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step, no server an
 | Area | Pages |
 |---|---|
 | Start | Home, an eight-lesson learning path with quizzes, flashcards, seminar tasks |
+| Practise | Study path per language with saved progress; script trainer (letter charts, quizzes, reading, spelling, tracing pad, letter shapes, vowel signs) for seven scripts; vocabulary trainer; grammar drill; phrasebook for five living languages |
 | Languages | Atlas with map and filters, a page for each of the 96 languages, family tree (three models), timeline, coverage table |
 | Workshops | Sound explorer, root machine, paradigm comparer, reconstruction lab, subgrouping lab, script workshop, compare two languages |
 | Databases | Cognates (119 sets), basic word lists (2,396 forms), grammar features (195 × 33), sound inventories (40), bibliography (1,615 works), glossary |

@@ -9,8 +9,8 @@ const { chromium } = require('playwright-core');
 const base = process.argv[2]?.startsWith('http') ? process.argv[2] : 'http://127.0.0.1:8765/index.html';
 const shots = process.argv.includes('--shots') ? process.argv[process.argv.indexOf('--shots') + 1] : null;
 const langs = JSON.parse(fs.readFileSync(new URL('../data/languages.json', import.meta.url))).map(l => 'lang-' + l.id);
-const pages = ['home', 'learn', 'flashcards', 'seminar', 'languages', 'tree', 'timeline', 'coverage', 'sounds', 'roots', 'paradigms', 'reconstruct', 'subgroup', 'scripts', 'compare', 'cognates', 'wordlist', 'typology', 'inventories', 'bibliography', 'glossary', 'history', 'texts', 'about'];
-const extra = ['article-what-is-semitic', 'article-comparative-method', 'article-sound-changes', 'article-classification', 'article-verb', 'article-writing', 'article-contact', 'article-scholars',
+const pages = ['home', 'learn', 'flashcards', 'seminar', 'study', 'letters', 'vocab', 'drill', 'phrases', 'languages', 'tree', 'timeline', 'coverage', 'sounds', 'roots', 'paradigms', 'reconstruct', 'subgroup', 'scripts', 'compare', 'cognates', 'wordlist', 'typology', 'inventories', 'bibliography', 'glossary', 'history', 'texts', 'about'];
+const extra = ['study-stan1318', 'study-hebr1245', 'study-amha1245', 'study-akka1240', 'study-malt1254', 'article-what-is-semitic', 'article-comparative-method', 'article-sound-changes', 'article-classification', 'article-verb', 'article-writing', 'article-contact', 'article-scholars',
   ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => 'lesson-' + n), 'term-root', 'cog-three', ...['gilgamesh', 'hammurabi', 'baal', 'ahiram', 'genesis', 'jeremiah', 'peshitta', 'fatiha', 'dedication', 'john', 'udhr-mt'].map(t => 'text-' + t)];
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 let failures = 0;

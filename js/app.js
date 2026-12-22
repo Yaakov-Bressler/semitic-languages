@@ -12,6 +12,11 @@ const PAGES = {
   learn: ['Learning path', 'Eight short lessons with quizzes', 'learn', 'learn'],
   flashcards: ['Flashcards', 'Letters, cognates and terms', 'learn', 'flashcards'],
   seminar: ['Seminar tasks', 'Research exercises for advanced readers', 'learn', 'seminar'],
+  study: ['Study a language', 'A step-by-step path for each language, with your progress saved', 'study', 'study'],
+  letters: ['Script trainer', 'Learn to read and write seven scripts: quizzes, spelling, tracing', 'practice', 'letters'],
+  vocab: ['Vocabulary trainer', 'Core words in seven languages, repeated until they stick', 'practice', 'vocab'],
+  drill: ['Grammar drill', 'Pronouns, verb endings and numbers in eighteen languages', 'practice', 'drill'],
+  phrases: ['Phrasebook', 'Everyday phrases in five living languages, side by side', 'practice', 'phrases'],
   languages: ['Atlas of languages', 'All 96 languages on a map, with filters', 'languages', 'atlas'],
   tree: ['Family tree', 'Glottolog’s tree and two rival models', 'tree', 'tree'],
   timeline: ['Timeline', 'Who was written when, over 4,500 years', 'languages', 'timeline'],
@@ -33,9 +38,10 @@ const PAGES = {
   texts: ['Text reader', 'Short texts with word-by-word notes', 'reading', 'texts'],
   about: ['About and sources', 'Data, licences and how to contribute', 'reading', 'about'],
 };
-const PREFIX = { lang: ['languages', 'language'], article: ['reading', 'article'], lesson: ['learn', 'lesson'], term: ['reading', 'glossary'], cog: ['cognates', 'cognates'], text: ['reading', 'texts'] };
+const PREFIX = { lang: ['languages', 'language'], article: ['reading', 'article'], lesson: ['learn', 'lesson'], term: ['reading', 'glossary'], cog: ['cognates', 'cognates'], text: ['reading', 'texts'], study: ['study', 'study'] };
 const NAV = [
   ['Start', ['home', 'learn', 'flashcards', 'seminar']],
+  ['Practise', ['study', 'letters', 'vocab', 'drill', 'phrases']],
   ['Languages', ['languages', 'tree', 'timeline', 'coverage']],
   ['Workshops', ['sounds', 'roots', 'paradigms', 'reconstruct', 'subgroup', 'scripts', 'compare']],
   ['Databases', ['cognates', 'wordlist', 'typology', 'inventories', 'bibliography', 'glossary']],
@@ -63,7 +69,7 @@ async function route() {
     console.error(err);
     view.innerHTML = `<div class="band"><h1>Something went wrong</h1><p>This page could not be shown: ${esc(err.message)}</p><p><a class="btn" href="#home">Back to the start</a></p></div>`;
   }
-  const group = NAV.find(([, items]) => items.includes(name) || items.includes(PREFIX[name] && { lang: 'languages', article: 'history', lesson: 'learn', term: 'glossary', cog: 'cognates', text: 'texts' }[name]));
+  const group = NAV.find(([, items]) => items.includes(name) || items.includes(PREFIX[name] && { lang: 'languages', article: 'history', lesson: 'learn', term: 'glossary', cog: 'cognates', text: 'texts', study: 'study' }[name]));
   $$('#nav button').forEach(b => b.classList.toggle('on', b.textContent === group?.[0]));
   if (!arg || name !== 'term') scrollTo(0, 0);
 }

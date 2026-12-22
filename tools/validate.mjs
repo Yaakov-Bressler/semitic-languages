@@ -65,5 +65,18 @@ for (const f of ISOGLOSSES) if (f[2].length !== ISO_LANGS.length) bad('isoglosse
 for (const p of ISO_PRESETS) for (const k of p[1] || []) if (!ISOGLOSSES.some(f => f[0] === k)) bad('isoglosses', 'preset uses unknown feature', k);
 for (const [i, l] of LESSONS.entries()) { if (!routes.has(l.tryIt[0])) bad('lessons', i + 1, 'unknown page', l.tryIt[0]); for (const q of l.quiz) if (!(q[2] >= 0 && q[2] < q[1].length)) bad('lessons', i + 1, 'answer index out of range'); }
 
+// 6. practice material: every word is spelled with letters the trainer teaches; every phrase exists in every language
+{
+  const { ALPHABETS } = await import('../content/practice.js'), { PHRASES, PHRASE_LANGS, NUMBERS } = await import('../content/phrases.js');
+  for (const a of ALPHABETS) {
+    const set = new Set(a.letters.map(l => l[0])); if (a.lang && !ids.has(a.lang)) bad('practice', a.id, 'unknown language', a.lang);
+    for (const l of a.letters) if (l.length < 3 || !l[2]) bad('practice', a.id, 'letter without a sound', l[0]);
+    for (const w of a.words) { if (w.length !== 3) bad('practice', a.id, 'word needs spelling, reading and meaning', w[0]);
+      for (const ch of w[0]) { const cp = ch.codePointAt(0), base = a.orders ? String.fromCodePoint(cp - cp % 8) : a.finals?.[ch] || ch; if (!set.has(base) && !'أإآءةىؤئ'.includes(ch)) bad('practice', a.id, w[0], 'uses a sign that is not in the letter list:', ch); } }
+  }
+  for (const l of PHRASE_LANGS) { if (!ids.has(l.lang)) bad('phrases', 'unknown language', l.lang); if (NUMBERS[l.id]?.length !== 10) bad('phrases', l.id, 'needs ten numbers'); }
+  for (const p of PHRASES) for (const l of PHRASE_LANGS) if (p[l.id]?.length !== 3 || !p[l.id][0] || !p[l.id][1]) bad('phrases', p.id, 'incomplete for', l.id);
+}
+
 if (problems.length) { console.error(problems.join('\n')); console.error(`\n${problems.length} problem(s)`); process.exit(1); }
 console.log(`OK: ${langs.length} languages (${Object.keys(GRAMMARS).length} sketches, ${Object.keys(PROFILES).length} profiles), ${COGNATES.length} cognate sets, ${PARADIGMS.length} paradigms, ${TEXTS.length} texts, ${ARTICLES.length} essays, ${Object.keys(GLOSSARY).length} terms, ${LESSONS.length} lessons, ${Object.keys(cited).length} cited references, ${routes.size} pages.`);
