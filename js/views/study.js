@@ -36,6 +36,7 @@ export async function study(el, arg) {
     if (PARA_NAMES[id]) out.push(['drill', 'Drill the grammar tables', `Pronouns, verb endings, possessives and numbers of ${n}, until they come without thinking.`, '#drill', 'Open the grammar drill', `drillLang:${id}`]);
     if (STEM_LANGS.some(s => s.id === id)) out.push(['roots', 'See how verbs are built', `Pour any three-consonant root into the verb patterns of ${n} and watch the stems appear.`, '#roots', 'Open the root machine']);
     for (const t of TEXTS.filter(t => t.lang === id)) out.push(['text-' + t.id, `Read a real text: ${t.title}`, 'A short passage taken apart word by word, with the grammar of each word and its relatives.', `#text-${t.id}`, 'Read the text']);
+    out.push(['translate', 'Look up any word', `Use the translator between English and ${n}, in either direction, whenever you meet a word you do not know.`, '#translate', 'Open the translator', `translate:${id}`]);
     out.push(['compare', 'Set it beside a relative', `Compare ${n} with another language: shared words, sounds and grammar. This is how the family resemblance becomes visible.`, '#compare', 'Compare', `compare:${id}`]);
     return out;
   };
@@ -57,11 +58,11 @@ export async function study(el, arg) {
       ${books()}`
       : `<h2>Where to begin</h2><div class="grid">${START.map(([k, why]) => `<a class="card" href="#study-${k}">${branchTag(L[k])}<h3 style="margin:.3em 0">${esc(L[k].short)}</h3><p>${esc(why)}</p></a>`).join('')}</div>
       <p class="note" style="margin-top:14px">The study path is available for the ${ids.length} languages that have a grammar sketch. Every other language has a profile with references on its page in the <a href="#languages">atlas</a>.</p>`}
-    <h2>The practice tools</h2><div class="grid">${[['letters', 'Script trainer', 'Letters, reading, spelling and a tracing pad for seven scripts.'], ['vocab', 'Vocabulary trainer', 'Core words in seven languages, with boxes that track what you know.'], ['drill', 'Grammar drill', 'Pronouns, verbs and numbers in eighteen languages.'], ['phrases', 'Phrasebook', 'Everyday phrases in five living languages, side by side.'], ['flashcards', 'Flashcards', 'Nine decks: letters, cognates and terms.'], ['learn', 'Learning path', 'Eight lessons on the family as a whole.']].map(([r, t, d]) => `<a class="card" href="#${r}"><h3 style="margin:0 0 .3em">${t}</h3><p>${d}</p></a>`).join('')}</div></div>`;
+    <h2>The practice tools</h2><div class="grid">${[['letters', 'Script trainer', 'Letters, reading, spelling and a tracing pad for seven scripts.'], ['vocab', 'Vocabulary trainer', 'Core words in seven languages, with boxes that track what you know.'], ['drill', 'Grammar drill', 'Pronouns, verbs and numbers in eighteen languages.'], ['phrases', 'Phrasebook', 'Everyday phrases in five living languages, side by side.'], ['translate', 'Translator', 'English and every Semitic language, both ways.'], ['learn', 'Learning path', 'Eight lessons on the family as a whole.']].map(([r, t, d]) => `<a class="card" href="#${r}"><h3 style="margin:0 0 .3em">${t}</h3><p>${d}</p></a>`).join('')}</div></div>`;
     $('#lang', el).onchange = e => { location.hash = e.target.value ? 'study-' + e.target.value : 'study'; if (!e.target.value) { store.set('study-lang', ''); id = ''; draw(); } };
   };
   if (id) store.set('study-lang', id);
-  el.onclick = e => { const a = e.target.closest('[data-ho]'); if (a) { const [k, v] = a.dataset.ho.split(':'); handoff[k] = v; } };
+  el.onclick = e => { const a = e.target.closest('[data-ho]'); if (a) { const [k, v] = a.dataset.ho.split(':'); if (k === 'translate') store.set('translate', ['en', v]); else handoff[k] = v; } };
   el.onchange = e => { const k = e.target.dataset?.step; if (!k) return; const d = store.get('study-' + id, {}); d[k] = e.target.checked; store.set('study-' + id, d); draw(); };
   el.onlevel = null; draw();
 }
