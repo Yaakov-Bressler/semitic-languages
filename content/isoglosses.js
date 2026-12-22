@@ -1,0 +1,45 @@
+// Classic features used in the classification debate. Values follow ISO_LANGS: 1 = has it, 0 = lacks it, null = not knowable or disputed.
+export const ISO_LANGS = [['Akkadian', 'akka1240', 'east'], ['Ugaritic', 'ugar1238', 'ugar'], ['Hebrew', 'anci1244', 'can'], ['Aramaic', 'olda1245', 'aram'], ['Arabic', 'stan1318', 'arab'], ['Sabaic', 'saba1279', 'say'], ['Geʿez', 'geez1241', 'eth'], ['Mehri', 'mehr1241', 'msa']];
+// [id, name, values, kind, plain explanation, advanced note]
+// kind: 'morph' = innovation in grammar (hard to borrow), 'sound' = sound change (spreads easily), 'disputed' = may be an inheritance, 'single' = one language only
+export const ISOGLOSSES = [
+  ['perfect', 'The old adjective-like form became a past tense (*qatala* “he killed”)', [0, 1, 1, 1, 1, 1, 1, 1], 'morph',
+    'Akkadian uses this form only for states (“he is old”). Every other branch turned it into the ordinary past tense.',
+    'The defining innovation of West Semitic ([[r:hv:Hetzron:Ethiopian-Semitic]]; [[r:hv:Huehnergard:Semitic]]). Akkadian *paris* is a verbal adjective with pronoun endings.'],
+  ['yaqtulu', 'A new present tense *yaqtulu* replaced the old *yaqattal*', [0, 1, 1, 1, 1, 1, 0, 0], 'morph',
+    'Akkadian *iparras* and Geʿez *yəqattəl* keep the old present with a doubled middle consonant. Hebrew, Aramaic and Arabic built a new one.',
+    'Hetzron’s key argument for Central Semitic. The value for Sabaic rests on the argument that its script shows no trace of a *yVqattVl* form; this is now the majority view but cannot be proved from an unvocalised script.'],
+  ['tu', 'First person “I did” ends in *-t* (*qataltu*)', [0, 1, 1, 1, 1, 0, 0, 0], 'morph',
+    'The parent language had *-ku* for “I” and *-ta* for “you”. These languages made “I” match “you”.',
+    'Levelling of the suffix-conjugation endings in favour of t. Akkadian keeps the original distribution (*-āku*, *-āta*).'],
+  ['ka', 'Second person “you did” ends in *-k* (*qatalka*)', [0, 0, 0, 0, 0, 1, 1, 1], 'morph',
+    'The same levelling in the opposite direction: “you” was made to match “I”.',
+    'Shared by Ethiopic, Modern South Arabian and the Ancient South Arabian languages. Two opposite levellings of one paradigm are both innovations, so each can define a group.'],
+  ['broken', 'Plurals made by changing the vowels inside the word', [0, 0, 0, 0, 1, 1, 1, 1], 'disputed',
+    'Arabic *kalb* “dog”, *kilāb* “dogs”. The northern languages add an ending instead.',
+    'The classic argument for South Semitic. Most scholars now think the system is inherited (Akkadian and Hebrew have relics, and Afroasiatic relatives have it too), in which case it is a shared retention and proves nothing.'],
+  ['pf', 'The sound *p became f', [0, 0, 0, 0, 1, 1, 1, 1], 'sound',
+    'Hebrew *peh* “mouth” against Arabic *fam*.',
+    'A natural change that spreads easily between neighbours. Weak evidence for a genetic group.'],
+  ['lstem', 'A verb pattern with a long first vowel (*qātala*) is in regular use', [0, 0, 0, 0, 1, null, 1, 1], 'disputed',
+    'Arabic Form III, *kātaba* “he wrote to someone”.',
+    'Cannot be detected in Sabaic spelling. Hebrew *pōlēl* forms may be relics, so this too may be a retention.'],
+  ['wy', 'Word-initial *w became y', [0, 1, 1, 1, 0, 0, 0, 0], 'sound',
+    'Arabic *walad* “child” against Hebrew *yeled*.',
+    'The standard diagnostic of Northwest Semitic ([[r:hv:HasselbachHuehnergard:NWSemitic]]).'],
+  ['article', 'A definite article placed before the noun (*ha-*, *al-*)', [0, 0, 1, 0, 1, 0, 0, null], 'morph',
+    'Hebrew *ha-melek*, Arabic *al-malik* “the king”. Aramaic and Sabaic put their article after the noun instead.',
+    'Ugaritic, a close relative of Hebrew, has no article, so the article arose after the branches had separated: a parallel development, not a shared one. The origin of the Mehri article is disputed.'],
+  ['canaanite', 'Long *ā became ō', [0, 0, 1, 0, 0, 0, 0, 0], 'single',
+    'Arabic *salām* against Hebrew *šālōm*.',
+    'The [[t:canaanite-shift]]. Among the eight languages here only Hebrew has it, so it cannot link any two of them; add Phoenician and it defines Canaanite.'],
+  ['gutturals', 'The throat consonants were lost, turning a to e', [1, 0, 0, 0, 0, 0, 0, 0], 'single',
+    'Proto-Semitic *baʕl- “lord” became Akkadian *bēlu*.',
+    'Usually blamed on contact with Sumerian. A feature found in one language tells you nothing about which languages belong together.'],
+];
+export const ISO_PRESETS = [
+  ['Grammar only', ['perfect', 'yaqtulu', 'tu', 'ka'], 'Hetzron’s principle: only shared innovations in grammar count. The result is the model most scholars use today, with Arabic next to Hebrew and Aramaic in Central Semitic.'],
+  ['The traditional case', ['perfect', 'broken', 'pf', 'lstem'], 'The features that led earlier scholars to put Arabic with Ethiopic and South Arabian in a South Semitic branch.'],
+  ['Everything', null, 'All features weighed equally. Notice how the tree depends on what you choose to count.'],
+  ['Nothing', [], ''],
+];

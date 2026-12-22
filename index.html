@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Semitic Workshop</title>
+<meta name="claude:search" content="An interactive reference site for the Semitic language family. Browse 96 languages on a map and family tree, read grammar sketches, compare paradigms, trace sound changes, search cognates and a bibliography, and practise with quizzes. White pages with a deep blue header and a beginner or advanced switch; a comparative linguistics handbook and workshop.">
+<meta name="description" content="Grammars, family tree, sound laws, cognates, scripts, word lists and references for every Semitic language, with interactive workshops for beginners and advanced readers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23173f8f'/%3E%3Cpath d='M9 8l14 16M23 8L9 24M6 12l6-5' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-level="b">
+<header class="top"><div class="in">
+  <a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 8l14 16M23 8L9 24M6 12l6-5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>The Semitic Workshop</a>
+  <div class="seg" role="group" aria-label="Reading level"><button id="lvl-b" type="button">Beginner</button><button id="lvl-a" type="button">Advanced</button></div>
+  <button id="search-open" type="button" aria-label="Search the site">Search <span class="kbd" aria-hidden="true">/</span></button>
+</div></header>
+<nav class="main" aria-label="Sections"><div class="in" id="nav"></div><div class="menu" id="menu"></div></nav>
+<main id="view"><div class="band"><p class="loading">Loading the workshop…</p><noscript><p>This site needs JavaScript. The data files in the <code>data/</code> folder and the texts in <code>content/</code> can be read without it.</p></noscript></div></main>
+<footer><div class="band"><div class="cols">
+  <div><b>The Semitic Workshop</b><p>An open, growing reference for the Semitic language family. Every language page says how deep its coverage goes.</p></div>
+  <div><a href="#about">About, data sources and licences</a><a href="#coverage">Coverage by language</a><a href="#bibliography">Bibliography</a><a href="#glossary">Glossary</a></div>
+  <div>Data: Glottolog 5.4, Grambank 1.0, PHOIBLE, Kitchen et al. 2009 (Lexibank). See <a href="#about" style="display:inline">About</a> for citations.</div>
+</div></div></footer>
+<div id="pop" role="tooltip" hidden></div>
+<dialog id="search"><div class="dh"><input id="search-q" type="search" placeholder="Search languages, terms, words, pages…" aria-label="Search" style="flex:1"><button type="button" id="search-close">Close</button></div><div class="db sr" id="search-r"></div></dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
