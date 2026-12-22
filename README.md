@@ -8,7 +8,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step, no server an
 
 | Area | Pages |
 |---|---|
-| Start | Home, an eight-lesson learning path with quizzes, flashcards, seminar tasks |
+| Start | Home, a translator (English and every Semitic language), an eight-lesson learning path with quizzes, flashcards, seminar tasks |
 | Practise | Study path per language with saved progress; script trainer (letter charts, quizzes, reading, spelling, tracing pad, letter shapes, vowel signs) for seven scripts; vocabulary trainer; grammar drill; phrasebook for five living languages |
 | Languages | Atlas with map and filters, a page for each of the 96 languages, family tree (three models), timeline, coverage table |
 | Workshops | Sound explorer, root machine, paradigm comparer, reconstruction lab, subgrouping lab, script workshop, compare two languages |
@@ -65,6 +65,10 @@ python3 tools/build_data.py <folder for source files> --fetch   # downloads the 
 node tools/build_map.mjs <folder with node_modules>             # base map; needs world-atlas, topojson-client, d3-geo
 node tools/build_cited.mjs
 ```
+
+## The translator
+
+`js/dict.js` matches words across scripts and spellings and looks them up in `data/dictionary.json`; `js/online.js` calls two free public services that need no key, only when the reader presses Translate: MyMemory (whole sentences in the languages listed in `MT`) and Wiktionary (single words). Rebuild the dictionary with `python3 -I tools/build_dict.py <folder of clones> <folder of Wiktionary extracts>`; the script lists what it needs, and `tools/filter_wiktionary.py` prepares the extracts.
 
 ## Testing
 

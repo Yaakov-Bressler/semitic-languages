@@ -9,6 +9,7 @@ import { TEXTS } from '../content/texts.js';
 // route -> [title, one-line description, module, export]
 const PAGES = {
   home: ['Home', 'Start here', 'home', 'home'],
+  translate: ['Translator', 'English and every Semitic language, both ways', 'translate', 'translate'],
   learn: ['Learning path', 'Eight short lessons with quizzes', 'learn', 'learn'],
   flashcards: ['Flashcards', 'Letters, cognates and terms', 'learn', 'flashcards'],
   seminar: ['Seminar tasks', 'Research exercises for advanced readers', 'learn', 'seminar'],
@@ -40,7 +41,7 @@ const PAGES = {
 };
 const PREFIX = { lang: ['languages', 'language'], article: ['reading', 'article'], lesson: ['learn', 'lesson'], term: ['reading', 'glossary'], cog: ['cognates', 'cognates'], text: ['reading', 'texts'], study: ['study', 'study'] };
 const NAV = [
-  ['Start', ['home', 'learn', 'flashcards', 'seminar']],
+  ['Start', ['home', 'translate', 'learn', 'flashcards', 'seminar']],
   ['Practise', ['study', 'letters', 'vocab', 'drill', 'phrases']],
   ['Languages', ['languages', 'tree', 'timeline', 'coverage']],
   ['Workshops', ['sounds', 'roots', 'paradigms', 'reconstruct', 'subgroup', 'scripts', 'compare']],

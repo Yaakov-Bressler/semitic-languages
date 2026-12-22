@@ -24,7 +24,7 @@ export async function home(el) {
 <section class="band brand"><div class="hero">
   <div><h1>One family, ${DB.languages.length} languages, 4,500 years in writing</h1>
     <p class="lede">Arabic, Hebrew, Amharic, Aramaic, Akkadian and their relatives, in one place. Read their grammars, see how they are related, and test the evidence yourself.</p>
-    <div class="row"><a class="btn solid" href="#learn">Start the learning path</a><a class="btn" href="#languages" style="background:transparent;color:#fff;border-color:#ffffff88">Open the atlas</a></div>
+    <div class="row"><a class="btn solid" href="#learn">Start the learning path</a><a class="btn" href="#translate" style="background:transparent;color:#fff;border-color:#ffffff88">Translate</a><a class="btn" href="#languages" style="background:transparent;color:#fff;border-color:#ffffff88">Open the atlas</a></div>
     <div class="stats"><div><b>${DB.languages.length}</b><span>languages</span></div><div><b>${nSk}</b><span>grammar sketches</span></div><div><b>${COGNATES.length}</b><span>word families</span></div><div><b>1,615</b><span>references</span></div></div></div>
   <figure style="margin:0"><div id="hero-map">${hero()}</div>
     <figcaption class="row" style="margin-top:10px;font-size:14px" id="hero-words"><span>One word across the family:</span>${WORDS.map(k => `<button class="small" type="button" data-w="${k}" aria-pressed="${k === word}">${esc(COGNATES.find(c => c.id === k).gloss.split(',')[0])}</button>`).join('')}</figcaption></figure>
