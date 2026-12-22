@@ -65,7 +65,7 @@ export async function language(el, id) {
   el.innerHTML = `<div class="band">${crumbs(['Atlas', 'languages'], [l.short])}
   <div class="two"><div><h1>${esc(l.short)}</h1><p class="lede">${rich(l.blurb)}</p>
     <p><span class="badge">${g ? 'Grammar sketch' : 'Profile'}</span> <span class="meta">${g ? 'This page has a written sketch in five or so sections. It is an introduction, not a full grammar: follow the references for depth.' : 'This language has a short profile so far. The references below lead to full descriptions.'}</span></p>
-    <div class="row"><a class="btn" href="#compare" id="cmp">Compare with another language</a></div></div>
+    <div class="row">${g ? `<a class="btn primary" href="#study-${id}">Study this language</a>` : ''}<a class="btn" href="#compare" id="cmp">Compare with another language</a></div></div>
   <div>${l.lat != null ? mapSvg(dots(DB.languages.filter(x => x.branch === l.branch), id), [l.lon - 22, Math.min(l.lat + 14, 46), l.lon + 22, Math.max(l.lat - 14, -4)], `Where ${l.short} is spoken`) : ''}
     <div class="scroll"><table><tbody>${facts.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div></div></div>
   ${g ? g.s.map(([t, b, a]) => `<h2>${esc(t)}</h2><p>${rich(b)}</p>${adv(`<p>${rich(a)}</p>`)}`).join('') : `<h2>Profile</h2>${adv(`<p>${rich(p[3])}</p>`)}<p class="beg-only note">Switch to Advanced at the top for the technical notes.</p>`}

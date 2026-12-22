@@ -24,7 +24,7 @@ export async function home(el) {
 <section class="band brand"><div class="hero">
   <div><h1>One family, ${DB.languages.length} languages, 4,500 years in writing</h1>
     <p class="lede">Arabic, Hebrew, Amharic, Aramaic, Akkadian and their relatives, in one place. Read their grammars, see how they are related, and test the evidence yourself.</p>
-    <div class="row"><a class="btn solid" href="#learn">Start the learning path</a><a class="btn" href="#languages" style="background:transparent;color:#fff;border-color:#ffffff88">Open the atlas</a></div>
+    <div class="row"><a class="btn solid" href="#learn">Start the learning path</a><a class="btn" href="#translate" style="background:transparent;color:#fff;border-color:#ffffff88">Translate</a><a class="btn" href="#languages" style="background:transparent;color:#fff;border-color:#ffffff88">Open the atlas</a></div>
     <div class="stats"><div><b>${DB.languages.length}</b><span>languages</span></div><div><b>${nSk}</b><span>grammar sketches</span></div><div><b>${COGNATES.length}</b><span>word families</span></div><div><b>1,615</b><span>references</span></div></div></div>
   <figure style="margin:0"><div id="hero-map">${hero()}</div>
     <figcaption class="row" style="margin-top:10px;font-size:14px" id="hero-words"><span>One word across the family:</span>${WORDS.map(k => `<button class="small" type="button" data-w="${k}" aria-pressed="${k === word}">${esc(COGNATES.find(c => c.id === k).gloss.split(',')[0])}</button>`).join('')}</figcaption></figure>
@@ -43,7 +43,12 @@ export async function home(el) {
     <li><div><a href="#bibliography">Bibliography</a><p>1,615 grammars, dictionaries and studies, filtered by language.</p></div></li></ol></div>
 </div></section>
 
-<section class="band soft"><div class="two">
+<section class="band soft"><h2 style="margin-top:0">Learn a language or a script</h2>
+  <p>Practice tools for learners, with your progress kept in this browser.</p>
+  <div class="grid">${[['study', 'Study a language', 'Pick a language and follow a path: script, phrases, words, grammar, texts, books.'], ['letters', 'Script trainer', 'Learn Hebrew, Arabic, Syriac or Ethiopic letters. Quiz, read, spell, and trace with your finger.'], ['vocab', 'Vocabulary trainer', 'A hundred core words per language, repeated until they stick.'], ['drill', 'Grammar drill', 'Pronouns, verb endings and numbers in eighteen languages.'], ['phrases', 'Phrasebook', 'Hello, thank you and one to ten in Arabic, Hebrew, Amharic, Tigrinya and Maltese.']].map(([r, t, d]) => `<a class="card" href="#${r}"><h3 style="margin:0 0 .3em">${t}</h3><p>${d}</p></a>`).join('')}</div>
+</section>
+
+<section class="band"><div class="two">
   <div><h2 style="margin-top:0">A sound law in three rows</h2>
     <p>Where Hebrew has <i class="f">š</i>, Aramaic has <i class="f">t</i> and Arabic has <i class="f">ṯ</i> (the <i>th</i> of “think”). It happens in word after word, so it cannot be chance: all three come from one older sound.</p>
     <div class="scroll"><table><thead><tr><th></th><th>Hebrew</th><th>Syriac (Aramaic)</th><th>Arabic</th></tr></thead><tbody>
@@ -54,7 +59,7 @@ export async function home(el) {
     ${w.note ? `<p class="muted">${rich(w.note)}</p>` : ''}<p><a class="btn" href="#cog-${w.id}">See it in the database</a></p></div>
 </div></section>
 
-<section class="band"><h2 style="margin-top:0">Everything in the workshop</h2><div class="grid" id="all"></div>
+<section class="band soft"><h2 style="margin-top:0">Everything in the workshop</h2><div class="grid" id="all"></div>
   <p class="note" style="margin-top:18px">How deep does it go? ${nSk} languages have a written grammar sketch, and the other ${DB.languages.length - nSk} have a short profile with pointers to the published grammars. The <a href="#coverage">coverage page</a> lists exactly what exists for each language.</p></section>`;
   const { PAGES, NAV } = await import('../app.js');
   $('#all', el).innerHTML = NAV.slice(1).map(([g, items]) => `<div><h3 style="margin-top:0">${g}</h3>${items.map(k => `<p style="margin:0 0 8px"><a href="#${k}"><b>${esc(PAGES[k][0])}</b></a><br><span class="meta">${esc(PAGES[k][1])}</span></p>`).join('')}</div>`).join('');

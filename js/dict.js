@@ -97,7 +97,9 @@ export class Dictionary {
     const f = fold(text), out = (es, how, as) => { const seen = new Map(); for (const e of es) if (!seen.has(e[1])) seen.set(e[1], { concept: e[1], how, as, match: this.entry(e) }); return [...seen.values()]; };
     if (!f) return [];
     if (ix.full.has(f)) { // a word found in its own script also counts where a source gives only the transcription
-      const es = ix.full.get(f); return out([...es, ...es.flatMap(e => e[3] && fold(e[3]) === f ? ix.full.get(fold(e[2])) || [] : [])], 'exact');
+      const all = ix.full.get(f), raw = text.trim().toLowerCase(), own = all.filter(e => e[2].toLowerCase() === raw || e[3].toLowerCase() === raw);
+      const es = own.length ? own : all; // Maltese hu “he” before ħu “his brother”
+      return out([...es, ...es.flatMap(e => e[3] && fold(e[3]) === f ? ix.full.get(fold(e[2])) || [] : [])], 'exact');
     }
     for (const p of PREFIX[lang] || []) if (f.startsWith(p) && f.length > p.length + 1 && ix.full.has(f.slice(p.length))) return out(ix.full.get(f.slice(p.length)), 'prefix', p);
     const s = skeleton(text);
@@ -115,7 +117,7 @@ export class Dictionary {
   }
   /** Dictionary results for one word or listed phrase, best first. */
   lookup(text, from, to) {
-    const hits = from === 'en' ? this.english(text) : this.word(text, from), groups = new Map(), seen = new Set();
+    const hits = from === 'en' ? this.english(text) : this.word(text, from), groups = new Map();
     for (const h of hits) {
       const t = to === 'en' ? { via: null, entries: [] } : this.targets(h.concept, to), label = this.label(h.concept);
       if (to !== 'en' && !t.entries.length) continue;
@@ -124,7 +126,8 @@ export class Dictionary {
     }
     const out = [...groups.values()], score = r => ({ exact: 0, prefix: 1, stem: 1, loose: 4 }[r.how]) + (r.via ? 2 : 0) + (r.entries[0]?.kind === 'auto' ? 1 : 0);
     out.sort((a, b) => score(a) - score(b));
-    for (const g of out) g.entries = agree(g.entries).filter(e => { const k = (e.script || '') + '|' + fold(e.form); if (seen.has(k)) return false; seen.add(k); return true; });
+    for (const g of out) { const seen = new Set(); g.entries = agree(g.entries).filter(e => { const k = fold(e.script || e.form); // pointed and unpointed spellings count once
+      if (seen.has(k)) return false; seen.add(k); return true; }); }
     const labels = new Set(), meanings = hits.map(h => ({ ...h, label: this.label(h.concept) })).filter(m => !labels.has(m.label) && labels.add(m.label));
     return { found: hits.length > 0, hits, meanings, results: out.filter(g => to === 'en' || g.entries.length) };
   }

@@ -45,7 +45,7 @@ export async function scripts(el) {
   let text = store.get('script-text', 'šalām');
   const cols = ['ugaritic', 'phoenician', 'aramaic', 'hebrew', 'syriac', 'arabic'].map(k => S[k]);
   el.innerHTML = `<div class="band">${crumbs(['Script workshop'])}<h1>Write it in nine scripts</h1>
-  <p class="lede">Almost every alphabet in use today goes back to one invented by speakers of a Semitic language nearly four thousand years ago. Type a word or your name and see it in the scripts of the family.</p>
+  <p class="lede">Almost every alphabet in use today goes back to one invented by speakers of a Semitic language nearly four thousand years ago. Type a word or your name and see it in the scripts of the family. To learn to read one of them, use the <a href="#letters">script trainer</a>.</p>
   <div class="toolbar"><label style="flex:1;min-width:min(100%,320px)">Type in Latin letters<input type="text" id="txt" value="${esc(text)}" autocomplete="off" autocapitalize="off" spellcheck="false" style="font:italic 22px var(--serif)"></label></div>
   <div class="row kb" id="kb" aria-label="Special letters">${KEYS.map(k => `<button type="button" data-k="${k}">${k}</button>`).join('')}<button type="button" data-k="" id="clear" style="font:600 14px var(--sans)">Clear</button></div>
   <p class="note" style="margin-top:8px">Shortcuts: <kbd>sh</kbd> = š, <kbd>th</kbd> = ṯ, <kbd>kh</kbd> or <kbd>x</kbd> = ḫ, <kbd>H</kbd> = ḥ, <kbd>T</kbd> = ṭ, <kbd>S</kbd> = ṣ, <kbd>'</kbd> = ʾ, <kbd>3</kbd> = ʿ. Try: ${['šalām', 'malk', 'bayt', 'kalb', 'ʿayn', 'David', 'Sara', 'Miriam'].map(w => `<button type="button" class="small" data-w="${w}">${w}</button>`).join(' ')}</p>

@@ -78,7 +78,7 @@ export async function translate(el) {
     if (!r.found) body = `<p>“<bdi>${esc(t)}</bdi>” is not in the dictionary for ${esc(nameOf(from))}.${from === 'en' ? ' Try a simpler word with the same meaning.' : ''}</p>`;
     else if (to === 'en') body = `<ul class="tr-list">${r.meanings.slice(0, 12).map(m => `<li><b>${esc(m.label)}</b> <span class="meta">from</span> ${word(m.match)} ${how(m)}</li>`).join('')}</ul>`;
     else if (r.results.length) body = `<ul class="tr-list">${r.results.slice(0, 8).map(x => `<li><div class="tr-ws">${x.entries.slice(0, 6).map(word).join('')}</div><span class="meta">meaning: ${esc(x.label)}</span> ${how(x)}</li>`).join('')}</ul>`;
-    else body = `<p>No source here has a ${T} word for ${[...new Set(r.meanings.map(m => m.label))].slice(0, 3).map(m => `“${esc(m)}”`).join(' or ')}.</p>${r.kin ? `<p class="tr-kin">The closest relative with this word is <a href="#lang-${r.kin.id}">${esc(nameOf(r.kin.id))}</a>: ${r.kin.entries.map(word).join(' ')}. This is <b>not</b> a ${T} form.</p>` : ''}`;
+    else body = `<p>No source here has a word in ${T} for ${[...new Set(r.meanings.map(m => m.label))].slice(0, 3).map(m => `“${esc(m)}”`).join(' or ')}.</p>${r.kin ? `<p>The closest relative with this word is <a href="#lang-${r.kin.id}">${esc(nameOf(r.kin.id))}</a>: ${r.kin.entries.map(word).join(' ')}</p><p>This is <b>not</b> ${T}.</p>` : ''}`;
     return `<section class="card tr-card"><h3>Dictionary</h3>${src}${body}</section>`;
   }
   function wordByWord(toks) {
